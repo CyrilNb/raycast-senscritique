@@ -1,36 +1,43 @@
 {
   "name": "senscritique",
   "version": "1.0.0",
-  "title": "SensCritique",
-  "description": "Extension Raycast pour rechercher des oeuvres sur SensCritique",
+  "title": "Sens Critique",
+  "description": "Search and display SensCritique ratings for movies, TV shows, books, and videogames",
   "icon": "icon.png",
-  "author": "cyril",
+  "author": "cyrildev",
   "license": "MIT",
   "categories": [
-    "Productivity"
+    "Media",
+    "Web"
   ],
   "commands": [
     {
       "name": "sc",
-      "title": "SensCritique",
-      "description": "Rechercher une oeuvre SensCritique (film, serie, livre, jeu video)",
+      "title": "Search SensCritique",
+      "description": "Search and display SensCritique ratings for movies, TV shows, books, and videogames",
+      "icon": "icon.png",
       "mode": "view",
       "keywords": [
         "sc",
+        "sens",
         "senscritique",
-        "film",
-        "serie",
+        "movie",
+        "movies",
+        "tv",
+        "show",
+        "shows",
         "series",
-        "livre",
-        "jeu",
-        "jeuvideo"
+        "book",
+        "books",
+        "videogame",
+        "videogames"
       ],
       "arguments": [
         {
           "name": "title",
-          "placeholder": "Titre d'une oeuvre",
+          "placeholder": "Title",
           "type": "text",
-          "required": false
+          "required": true
         }
       ]
     }
@@ -41,7 +48,7 @@
     "lint": "ray lint"
   },
   "dependencies": {
-    "@raycast/api": "^1.75.0"
+    "@raycast/api": "^1.102.7"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",

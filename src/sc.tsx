@@ -165,9 +165,9 @@ export default function Command(props: LaunchProps<{ arguments: Arguments }>) {
         }
       } catch (error) {
         if (!controller.signal.aborted) {
-          const message = error instanceof Error ? error.message : "Erreur inconnue";
+          const message = error instanceof Error ? error.message : "Unknown error";
           setErrorMessage(message);
-          console.error("Échec de la recherche complète SensCritique", { query: trimmedQuery, message });
+          console.error("SensCritique full search failed", { message });
         }
       } finally {
         if (!controller.signal.aborted) {
@@ -188,26 +188,26 @@ export default function Command(props: LaunchProps<{ arguments: Arguments }>) {
       isLoading={isLoading}
       searchText={searchText}
       onSearchTextChange={setSearchText}
-      searchBarPlaceholder="Rechercher films, séries, livres, jeux vidéo... (Entrée: détails, Maj+Entrée: ouvrir)"
+      searchBarPlaceholder="Search movies, TV shows, books, games... (Enter: details, Shift+Enter: open)"
       throttle
     >
       {!trimmedQuery && (
         <List.EmptyView
           icon={Icon.MagnifyingGlass}
-          title="Saisissez un titre"
-          description="Entrée ouvre les détails. Maj+Entrée ouvre l'URL SensCritique."
+          title="Type a title"
+          description="Enter opens details. Shift+Enter opens the SensCritique URL."
         />
       )}
 
       {!!trimmedQuery && !!errorMessage && visibleResults.length === 0 && (
-        <List.EmptyView icon={Icon.ExclamationMark} title="Recherche impossible" description={errorMessage} />
+        <List.EmptyView icon={Icon.ExclamationMark} title="Search failed" description={errorMessage} />
       )}
 
       {!!trimmedQuery && !isLoading && visibleResults.length === 0 && !errorMessage && (
         <List.EmptyView
           icon={Icon.Document}
-          title="Aucun résultat"
-          description="Essayez un autre titre ou changez de filtre."
+          title="No results found"
+          description="Try another title or change the filter."
         />
       )}
 
@@ -216,28 +216,28 @@ export default function Command(props: LaunchProps<{ arguments: Arguments }>) {
           id="filters-row"
           icon={Icon.Filter}
           title={buildFilterChips(results, selectedFilter)}
-          accessories={[{ text: `${visibleResults.length} résultats` }]}
+          accessories={[{ text: `${visibleResults.length} results` }]}
           actions={
             <ActionPanel>
-              <Action title="Filtre suivant" onAction={() => setSelectedFilter(nextFilter(selectedFilter, results))} />
+              <Action title="Next Filter" onAction={() => setSelectedFilter(nextFilter(selectedFilter, results))} />
               <Action
-                title="Filtre: Tout"
+                title="Filter: All"
                 onAction={() => setSelectedFilter("all")}
               />
               <Action
-                title="Filtre: Film"
+                title="Filter: Movie"
                 onAction={() => setSelectedFilter("film")}
               />
               <Action
-                title="Filtre: Série"
+                title="Filter: TV Show"
                 onAction={() => setSelectedFilter("serie")}
               />
               <Action
-                title="Filtre: Livre"
+                title="Filter: Book"
                 onAction={() => setSelectedFilter("livre")}
               />
               <Action
-                title="Filtre: Jeux vidéo"
+                title="Filter: Game"
                 onAction={() => setSelectedFilter("jeu")}
               />
             </ActionPanel>
@@ -254,31 +254,31 @@ export default function Command(props: LaunchProps<{ arguments: Arguments }>) {
           accessories={buildAccessories(result)}
           actions={
             <ActionPanel>
-              <Action.Push title="Afficher les détails" target={<ResultDetail result={result} />} />
+              <Action.Push title="Show Details" target={<ResultDetail result={result} />} />
               <Action.OpenInBrowser
-                title="Ouvrir dans le navigateur ⇧↩"
+                title="Open in Browser ⇧↩"
                 url={result.url}
                 shortcut={{ modifiers: ["shift"], key: "enter" }}
               />
-              <Action.CopyToClipboard title="Copier l'URL" content={result.url} />
+              <Action.CopyToClipboard title="Copy URL" content={result.url} />
               <Action
-                title="Filtre: Tout"
+                title="Filter: All"
                 onAction={() => setSelectedFilter("all")}
               />
               <Action
-                title="Filtre: Film"
+                title="Filter: Movie"
                 onAction={() => setSelectedFilter("film")}
               />
               <Action
-                title="Filtre: Série"
+                title="Filter: TV Show"
                 onAction={() => setSelectedFilter("serie")}
               />
               <Action
-                title="Filtre: Livre"
+                title="Filter: Book"
                 onAction={() => setSelectedFilter("livre")}
               />
               <Action
-                title="Filtre: Jeux vidéo"
+                title="Filter: Game"
                 onAction={() => setSelectedFilter("jeu")}
               />
             </ActionPanel>
@@ -296,8 +296,8 @@ function ResultDetail({ result }: { result: SearchResult }) {
       metadata={buildDetailMetadata(result)}
       actions={
         <ActionPanel>
-          <Action.OpenInBrowser title="Ouvrir dans le navigateur ⇧↩" url={result.url} />
-          <Action.CopyToClipboard title="Copier l'URL" content={result.url} />
+          <Action.OpenInBrowser title="Open in Browser ⇧↩" url={result.url} />
+          <Action.CopyToClipboard title="Copy URL" content={result.url} />
         </ActionPanel>
       }
     />
@@ -309,36 +309,36 @@ function buildDetailMetadata(result: SearchResult) {
     <Detail.Metadata>
       <Detail.Metadata.Label title="Type" text={{ value: labelForType(result.type), color: Color.PrimaryText }} />
       <Detail.Metadata.Label
-        title="Année"
+        title="Year"
         text={
           result.year
             ? { value: String(result.year), color: Color.PrimaryText }
-            : { value: "Inconnue", color: Color.SecondaryText }
+            : { value: "Unknown", color: Color.SecondaryText }
         }
       />
       <Detail.Metadata.Label
-        title="Note communauté"
+        title="Community Rating"
         text={
           result.communityRating
             ? {
                 value: result.communityRating,
                 color: Color.Orange,
               }
-            : { value: "Non notée", color: Color.SecondaryText }
+            : { value: "Unrated", color: Color.SecondaryText }
         }
       />
       <Detail.Metadata.Label
-        title="Nombre d'avis"
+        title="Ratings Count"
         text={
           result.ratingCount
             ? { value: formatCount(result.ratingCount), color: Color.PrimaryText }
-            : { value: "Aucun avis", color: Color.SecondaryText }
+            : { value: "No ratings", color: Color.SecondaryText }
         }
       />
       {!!result.originalTitle && result.originalTitle !== result.title && (
-        <Detail.Metadata.Label title="Titre original" text={{ value: result.originalTitle, color: Color.PrimaryText }} />
+        <Detail.Metadata.Label title="Original Title" text={{ value: result.originalTitle, color: Color.PrimaryText }} />
       )}
-      <Detail.Metadata.Link title="SensCritique" text="Ouvrir la fiche" target={result.url} />
+      <Detail.Metadata.Link title="SensCritique" text="Open Page" target={result.url} />
     </Detail.Metadata>
   );
 }
@@ -577,22 +577,22 @@ function buildAccessories(result: SearchResult): List.Item.Accessory[] {
   accessories.push({
     tag: result.communityRating
       ? {
-          value: `Communauté ${result.communityRating}`,
+          value: `Community ${result.communityRating}`,
           color: Color.Orange,
         }
       : {
-          value: "non notée",
+          value: "unrated",
           color: Color.SecondaryText,
         },
-    tooltip: "Note communautaire",
+    tooltip: "Community rating",
   });
 
   accessories.push({
     text:
       result.ratingCount && result.ratingCount > 0
-        ? { value: `${formatCount(result.ratingCount)} avis`, color: Color.SecondaryText }
-        : { value: "Aucun avis", color: Color.SecondaryText },
-    tooltip: "Nombre d'avis communautaires",
+        ? { value: `${formatCount(result.ratingCount)} ratings`, color: Color.SecondaryText }
+        : { value: "No ratings", color: Color.SecondaryText },
+    tooltip: "Number of community ratings",
   });
 
   return accessories;
@@ -617,15 +617,15 @@ function buildDetailMarkdown(result: SearchResult): string {
 
 function labelForType(type: ContentType): string {
   if (type === "film") {
-    return "Film";
+    return "Movie";
   }
   if (type === "serie") {
-    return "Série";
+    return "TV Show";
   }
   if (type === "livre") {
-    return "Livre";
+    return "Book";
   }
-  return "Jeu vidéo";
+  return "Game";
 }
 
 function iconForType(type: ContentType): Icon {
@@ -684,7 +684,7 @@ function nextFilter(current: FilterType, results: SearchResult[]): FilterType {
 
 function labelForFilter(filter: FilterType): string {
   if (filter === "all") {
-    return "Tout";
+    return "All";
   }
   return labelForType(filter);
 }

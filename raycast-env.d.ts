@@ -20,7 +20,7 @@ declare namespace Preferences {
 declare namespace Arguments {
   /** Arguments passed to the `sc` command */
   export type Sc = {
-  /** Titre d'une oeuvre */
+  /** Title */
   "title": string
 }
 }
